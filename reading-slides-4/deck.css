@@ -132,7 +132,7 @@
   max-width: none;
   max-height: calc(100vh - 80px);
   margin: auto;
-  padding: 44px 52px;
+  padding: 34px 52px;
   overflow: auto;
   color: #222;
   background: #fff;
@@ -147,7 +147,11 @@
 .reveal .popup::backdrop { background: rgba(0,0,0,.4); }
 .reveal .popup p { margin: 0; }
 .reveal .popup p + p { margin-top: 16px; }
-.reveal .popup .disp { margin: 26px 0 8px; }
+.reveal .popup .disp { margin: 22px 0 8px; }
+.reveal .popup img { margin: 0; }
+/* a second paragraph inside one statement: roomy on the slide, closer in a pop-up */
+.reveal .stmt .para2 { margin-top: 36px; }
+.reveal .popup .para2 { margin-top: 14px; }
 .reveal .popup ol, .reveal .popup ul { display: block; margin: 10px 0 0; padding-left: 1.55em; }
 .reveal .popup li { margin: 7px 0 0; }
 .reveal .popup ol.alpha { list-style: none; counter-reset: alpha; padding-left: 2em; }

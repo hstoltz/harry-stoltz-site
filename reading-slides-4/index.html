@@ -175,7 +175,7 @@
       <div class="content" style="justify-content:flex-start;padding-top:18px">
         <div class="stmt">
           <p>Whenever there are \(Z\) or \(X\) gates on the input of a Clifford circuit, we can always ‘push them through’ to the outputs using ZX rules.</p>
-          <p>Any Clifford unitary can be written as a circuit built out of CNOT, Hadamard, and \(S\) gates (<a class="ref" data-ref="prop-5-3-14">Proposition 5.3.14</a>).</p>
+          <p>recall: Any Clifford unitary can be written as a circuit built out of CNOT, Hadamard, and \(S\) gates (<a class="ref" data-ref="prop-5-3-14">Proposition 5.3.14</a>).</p>
         </div>
         <div class="gates">
           <div class="g">\(H\):</div><div class="f"><img class="bk" src="assets/book/hadamard-pauli-push.svg" style="--w:255.52" alt=""></div>
@@ -204,12 +204,13 @@
         <div class="swap fill">
           <div class="stmt" data-on="0" data-stmt="prop-6-1-4">
             <p><strong>Proposition 6.1.4.</strong> Let \(\vec P=\pm P_1\otimes\cdots\otimes P_n\) be a non-trivial self-inverse Pauli string. Then there exists a Clifford unitary \(U\) such that \(U\vec PU^\dagger=Z_j\) for any choice of \(j\).</p>
+            <div class="disp loose"><div class="fig" style="--w:180.00;--h:62.36"><img src="assets/fig/p614/all.svg" alt=""></div></div>
           </div>
           <div class="pv" data-on="1-">
             <div class="cues">
-              <p class="cue" data-on="1"><em>Proof.</em> Set \(V_i=I\) if \(P_i=I\) or \(P_i=Z\), set \(V_i=H\) if \(P_i=X\), and set \(V_i=X(\frac{\pi}{2})\) if \(P_i=Y\). Then \(V:=V_1\otimes\cdots\otimes V_n\) gives \(V\vec PV^\dagger=\vec P'\) where \(P'_i\in\{I,Z\}\) for all \(i\).</p>
-              <p class="cue" data-on="2"><em>Proof.</em> We will now find a CNOT circuit \(W\) such that \(W\vec P'W^\dagger=\pm Z_j\). At least one \(P'_k\) is non-trivial. If \(P'_j=I\), then we add a CNOT from \(j\) to \(k\). This ensures that there is a \(Z\) on qubit \(j\).</p>
-              <p class="cue" data-on="3"><em>Proof.</em> For every \(P'_k\) where \(k\neq j\) and \(P'_k=Z\) we apply a CNOT from \(k\) to \(j\). The desired unitary is then \(U:=W\circ V\), potentially composed with an additional \(X_j\) to get rid of the unwanted minus sign.</p>
+              <p class="cue" data-on="1"><em>Proof.</em> Single-qubit Cliffords turn every \(X\) and \(Y\) into \(Z\).</p>
+              <p class="cue" data-on="2"><em>Proof.</em> A CNOT from \(j\) puts a \(Z\) on qubit \(j\).</p>
+              <p class="cue" data-on="3"><em>Proof.</em> CNOTs to \(j\) remove the other \(Z\)’s.</p>
             </div>
             <div class="stage">
               <div class="figwrap"><div class="fig" style="--w:243.78;--h:77.95"><img src="assets/fig/ex615/wires.svg" alt=""><img src="assets/fig/ex615/P.svg" alt=""><img src="assets/fig/ex615/V.svg" alt="" data-on="1-"><img src="assets/fig/ex615/C1.svg" alt="" data-on="2-"><img src="assets/fig/ex615/C2.svg" alt="" data-on="3"><img src="assets/fig/ex615/eq.svg" alt=""><img src="assets/fig/ex615/lab1.svg" alt="" data-on="1"><img src="assets/fig/ex615/lab2.svg" alt="" data-on="2"><img src="assets/fig/ex615/lab3.svg" alt="" data-on="3"><img src="assets/fig/ex615/rw.svg" alt=""><img src="assets/fig/ex615/rz124.svg" alt="" data-on="1-2"><img src="assets/fig/ex615/rz3.svg" alt="" data-on="2-"></div><a class="hot" data-ref="rules" data-on="1" aria-label="rule" style="--x:177.9;--y:3.3;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="1" aria-label="rule" style="--x:177.9;--y:14.6;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="1" aria-label="rule" style="--x:177.9;--y:26.0;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="2" aria-label="rule" style="--x:177.9;--y:14.6;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="2" aria-label="rule" style="--x:177.9;--y:26.0;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="3" aria-label="rule" style="--x:177.9;--y:3.3;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="3" aria-label="rule" style="--x:177.9;--y:14.6;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="3" aria-label="rule" style="--x:177.9;--y:26.0;--w:19;--h:10.4"></a></div>
@@ -227,160 +228,36 @@
       </aside>
     </section>
 
-    <section class="s" id="prop616" data-builds="3">
-      <h2>Clifford conjugation</h2>
-      <div class="content">
-        <div class="swap fill">
-          <div class="stmt" data-on="0" data-stmt="prop-6-1-6">
-            <p><strong>Proposition 6.1.6.</strong> For any Clifford isometry \(V:(\mathbb C^2)^{\otimes k}\to(\mathbb C^2)^{\otimes n}\) and any Pauli string \(\vec P\), there exists a Pauli string \(\vec Q\) such that:</p>
-            <div class="disp loose"><img class="bk" src="assets/book/clifford-isometry-push.svg" style="--w:131.50" alt=""></div>
-          </div>
-          <div class="pv" data-on="1-">
-            <div class="cues">
-              <p class="cue" data-on="1"><em>Proof.</em> By <a class="ref" data-ref="ex-5-14">Exercise 5.14</a>, for any Clifford isometry \(V\), there exists a Clifford unitary \(U\) such that:</p>
-              <p class="cue" data-on="2"><em>Proof.</em> Since \(\vec P\otimes I\otimes\ldots\otimes I\) is a Pauli string on \(n\) qubits, we can use <a class="ref" data-ref="prop-6-1-3">Proposition 6.1.3</a> to push it through \(U\):</p>
-              <p class="cue" data-on="3"><em>Proof.</em> By <a class="ref" data-ref="ex-5-14">Exercise 5.14</a>, again.</p>
-            </div>
-            <div class="stage">
-              <div class="fig" style="--w:160.16;--h:66.90"><img src="assets/fig/iso-push/lhs.svg" alt=""><img src="assets/fig/iso-push/rel-prop.svg" alt="" data-on="1-2"><img src="assets/fig/iso-push/rel-eq.svg" alt="" data-on="3"><img src="assets/fig/iso-push/r-in.svg" alt=""><img src="assets/fig/iso-push/r-out.svg" alt=""><img src="assets/fig/iso-push/r-anc.svg" alt="" data-on="1-2"><img src="assets/fig/iso-push/r-U.svg" alt="" data-on="1-2"><img src="assets/fig/iso-push/r-P.svg" alt="" data-on="1"><img src="assets/fig/iso-push/r-indots.svg" alt="" data-on="2-"><img src="assets/fig/iso-push/r-V.svg" alt="" data-on="3"><img src="assets/fig/iso-push/r-Q.svg" alt="" data-on="2-"></div>
-            </div>
-          </div>
-        </div>
-        <span class="qed" data-on="3"></span>
-      </div>
-      <aside class="notes">
-        <p><strong>Proposition 6.1.6.</strong> Proof (book). By Exercise 5.14, for any Clifford isometry \(V\), there exists a Clifford unitary \(U\) such that \(V\propto U\) with ancillae. Since \(\vec P\otimes I\otimes\ldots\otimes I\) is a Pauli string on \(n\) qubits, we can use Proposition 6.1.3 to push it through \(U\).</p>
-      </aside>
-    </section>
-
     <!-- ===================== 6.1.2 Stabiliser subspaces ===================== -->
 
-    <section class="s" id="stab-groups" data-builds="1">
+    <section class="s" id="stab-defs" data-builds="1">
       <h2>Stabiliser subspaces</h2>
       <div class="content">
         <div class="stmt">
-          <p>If unitaries \(A\) and \(B\) both stabilise the same state \(\ket{\psi}\), then their product \(AB\) also stabilises that state, as \(AB\ket{\psi}=A\ket{\psi}=\ket{\psi}\). Hence, the set of stabilisers of a given state forms a group.</p>
-          <p data-on="1-" style="margin-top:34px">In the other direction, if two states \(\ket{\psi}\) and \(\ket{\phi}\) are stabilised by a map \(A\), then:</p>
-          <div class="disp" data-on="1-">\[A(\lambda\ket{\psi}+\mu\ket{\phi})=\lambda A\ket{\psi}+\mu A\ket{\phi}=\lambda\ket{\psi}+\mu\ket{\phi}.\]</div>
-          <p data-on="1-">This means the set of states stabilised by a group of linear operators always forms a subspace of \((\mathbb C^2)^{\otimes n}\).</p>
+          <div data-stmt="def-6-1-7">
+            <p><strong>Definition 6.1.7.</strong> For a group \(\mathcal S\subseteq\mathcal P_n\), we define the <strong>stabiliser subspace</strong> of \(\mathcal S\) as:</p>
+            <div class="disp">\[\Stab(\mathcal S)\;:=\;\{\,\ket{\psi}\ \mid\ \vec P\ket{\psi}=\ket{\psi},\ \forall\,\vec P\in\mathcal S\,\}\]</div>
+            <p>If \(\Stab(\mathcal S)\neq\{0\}\), we call \(\mathcal S\) a <strong>stabiliser group</strong>.</p>
+          </div>
+          <p data-on="1-" data-stmt="def-6-1-10" style="margin-top:44px"><strong>Definition 6.1.10.</strong> We say a collection of Paulis \(\vec P_1,\ldots,\vec P_k\in\mathcal P_n\) is <strong>independent</strong> when none of the Paulis can be written as a product of some of the others (even up to global phase), or equivalently, when the Paulis can’t be multiplied together to give \(i^kI\) for any \(k\), when we only allow each Pauli to appear once in the product.</p>
         </div>
       </div>
     </section>
-
-    <section class="s" id="def617">
-      <h2>Stabiliser subspaces</h2>
-      <div class="content">
-        <div class="stmt" data-stmt="def-6-1-7">
-          <p><strong>Definition 6.1.7.</strong> For a group \(\mathcal S\subseteq\mathcal P_n\), we define the <strong>stabiliser subspace</strong> of \(\mathcal S\) as:</p>
-          <div class="disp">\[\Stab(\mathcal S)\;:=\;\{\,\ket{\psi}\ \mid\ \vec P\ket{\psi}=\ket{\psi},\ \forall\,\vec P\in\mathcal S\,\}\]</div>
-          <p>If \(\Stab(\mathcal S)\neq\{0\}\), we call \(\mathcal S\) a <strong>stabiliser group</strong>.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="prop618" data-builds="1">
-      <h2>Stabiliser subspaces</h2>
-      <div class="content">
-        <div class="stmt" data-stmt="prop-6-1-8">
-          <p><strong>Proposition 6.1.8.</strong> If a subgroup \(\mathcal S\subseteq\mathcal P_n\) is a stabiliser subgroup, then:</p>
-          <ol>
-            <li>\(-I\notin\mathcal S\),</li>
-            <li>\(\vec P^2=I\) for all \(\vec P\in\mathcal S\), and</li>
-            <li>\(\mathcal S\) is commutative.</li>
-          </ol>
-        </div>
-        <div class="proof-text" data-on="1-" style="margin-top:30px">
-          <p><em>Proof.</em> If \(-I\in\mathcal S\), then all \(\ket{\psi}\in\Stab(\mathcal S)\) satisfy \(\ket{\psi}=-I\ket{\psi}=-\ket{\psi}\), so that \(\Stab(\mathcal S)=\{0\}\).</p>
-          <p>If, for some \(\vec P\), we have \(\vec P^2\neq I\), then by <a class="ref" data-ref="ex-6-2">Exercise 6.2</a>, \(\vec P^2=-I\). But then \(-I\in\mathcal S\), so again \(\Stab(\mathcal S)=\{0\}\).</p>
-          <p>Finally, since every element in \(\mathcal S\) is self-adjoint (or equivalently for unitaries, self-inverse), \(\mathcal S\) must be commutative: \(\vec P\vec Q=\vec P^\dagger\vec Q^\dagger=(\vec Q\vec P)^\dagger=\vec Q\vec P\).</p>
-        </div>
-        <span class="qed" data-on="1-"></span>
-      </div>
-    </section>
-
-    <section class="s" id="independent" data-builds="1">
-      <h2>Stabiliser subspaces</h2>
-      <div class="content">
-        <div class="stmt">
-          <p data-stmt="rem-6-1-9"><strong>Remark 6.1.9.</strong> From this proof we in fact see that for <em>any</em> subgroup \(\mathcal S\subseteq\mathcal P_n\), as long as \(-I\notin\mathcal S\), that then \(\mathcal S\) is commutative and it only contains self-adjoint Pauli strings.</p>
-          <p data-on="1-" data-stmt="def-6-1-10" style="margin-top:46px"><strong>Definition 6.1.10.</strong> We say a collection of Paulis \(\vec P_1,\ldots,\vec P_k\in\mathcal P_n\) is <strong>independent</strong> when none of the Paulis can be written as a product of some of the others (even up to global phase), or equivalently, when the Paulis can’t be multiplied together to give \(i^kI\) for any \(k\), when we only allow each Pauli to appear once in the product.</p>
-        </div>
-      </div>
-    </section>
-
 
     <!-- ===================== 6.2 Stabiliser measurements ===================== -->
 
-    <section class="s" id="def621" data-builds="1">
+    <section class="s" id="projectors" data-builds="1">
       <h2>Stabiliser measurements</h2>
       <div class="content">
         <div class="stmt">
-          <p>In Section 2.2.4, we defined measurements as sets of projectors that sum up to the identity:</p>
-          <div class="disp">\[M=\{M_1,\ldots,M_k\}\qquad\qquad\sum_iM_i=I\]</div>
-          <div data-on="1-" data-stmt="def-6-2-1" style="margin-top:40px">
+          <div data-stmt="def-6-2-1">
             <p><strong>Definition 6.2.1.</strong> For a self-adjoint Pauli string, we define the associated <strong>Pauli projectors</strong> as follows:</p>
             <div class="disp">\[\Pi_{\vec P}(0)=\frac{1}{2}(I+\vec P)\qquad\qquad\Pi_{\vec P}(1)=\frac{1}{2}(I-\vec P)\]</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="prop622" data-builds="2">
-      <h2>Stabiliser measurements</h2>
-      <div class="content" style="justify-content:flex-start;padding-top:20px">
-        <div class="stmt sm" data-stmt="prop-6-2-2">
-          <p><strong>Proposition 6.2.2.</strong> The maps \(\Pi_{\vec P}(k)\) for \(k=0,1\) are projectors and furthermore:</p>
-          <div class="disp tight">\[\vec P\ket{\psi}=(-1)^k\ket{\psi}\iff\Pi_{\vec P}(k)\ket{\psi}=\ket{\psi}\]</div>
-        </div>
-        <div class="swap top" style="margin-top:8px">
-          <div class="proof-text" data-on="1"><p><em>Proof.</em> By concrete calculation.</p></div>
-          <div class="proof-text sm" data-on="2">
-            <p><em>Proof.</em> We can show that \((\Pi_{\vec P}(k))^\dagger=\Pi_{\vec P}(k)\) and \(\Pi_{\vec P}(k)\Pi_{\vec P}(k)=\Pi_{\vec P}(k)\) by concrete calculation, using the fact that \(\vec P^\dagger=\vec P\) and \(\vec P^2=I\). For the equivalence, first assume \(\vec P\ket{\psi}=(-1)^k\ket{\psi}\) for \(k=0,1\). Then:</p>
-            <div class="disp tight">\[\Pi_{\vec P}(k)\ket{\psi}=\frac{1}{2}(I+(-1)^k\vec P)\ket{\psi}=\frac{1}{2}(\ket{\psi}+(-1)^{2k}\ket{\psi})=\ket{\psi}\]</div>
-            <p>Conversely, if \(\Pi_{\vec P}(k)\ket{\psi}=\ket{\psi}\), then \(\frac{1}{2}(I+(-1)^k\vec P)\ket{\psi}=\ket{\psi}\). Multiplying both sides by 2 gives:</p>
-            <div class="disp tight">\[\ket{\psi}+(-1)^k\vec P\ket{\psi}=2\ket{\psi}\]</div>
-            <p>Subtracting a \(\ket{\psi}\) from both sides gives \((-1)^k\vec P\ket{\psi}=\ket{\psi}\). Multiplying both sides by \((-1)^k\) then gives \(\vec P\ket{\psi}=(-1)^k\ket{\psi}\).</p>
+          <div data-on="1-" data-stmt="prop-6-2-2" style="margin-top:44px">
+            <p><strong>Proposition 6.2.2.</strong> The maps \(\Pi_{\vec P}(k)\) for \(k=0,1\) are projectors and furthermore:</p>
+            <div class="disp">\[\vec P\ket{\psi}=(-1)^k\ket{\psi}\iff\Pi_{\vec P}(k)\ket{\psi}=\ket{\psi}\]</div>
           </div>
-        </div>
-        <span class="qed" data-on="1-"></span>
-      </div>
-    </section>
-
-    <section class="s" id="ex64">
-      <h2>Stabiliser measurements</h2>
-      <div class="content">
-        <div class="stmt" data-stmt="ex-6-4">
-          <p><strong>Exercise 6.4.</strong> For \(\vec P,\vec Q\) self-adjoint Pauli strings, show that Pauli projectors satisfy the following properties:</p>
-          <ol class="alpha" style="margin-top:18px">
-            <li>\(\Pi_{\vec P}(0)+\Pi_{\vec P}(1)=I\) and \(\Pi_{\vec P}(0)-\Pi_{\vec P}(1)=\vec P\).</li>
-            <li>\(U\,\Pi_{\vec P}(k)\,U^\dagger=\Pi_{U\vec PU^\dagger}(k)\) for any unitary \(U\).</li>
-            <li>\(\vec P\vec Q=\vec Q\vec P\implies\Pi_{\vec P}(j)\,\Pi_{\vec Q}(k)=\Pi_{\vec Q}(k)\,\Pi_{\vec P}(j)\).</li>
-            <li>\(\Pi_{\vec P}(0)\,\Pi_{\vec Q}(0)=\Pi_{\vec P}(0)\,\Pi_{\vec P\vec Q}(0)\).</li>
-            <li>\(\Pi_I(0)=I\) and \(\Pi_I(1)=0\).</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="controlled" data-builds="1">
-      <h2>Pauli boxes</h2>
-      <div class="content">
-        <div class="stmt">
-          <p>Rather than directly building the Pauli projectors \(\Pi_{\vec P}(k)\), we will construct a “controlled” version of the projector, namely a ZX-diagram with the property that, when we plug in the computational basis effect \(\bra{k}\) to the first output, we’ll be left with the projector \(\Pi_{\vec P}(k)\).</p>
-          <p data-on="1-" style="margin-top:40px">We’ll start with \(Z\). The Pauli projectors are simply the projections onto the two \(Z\) eigenstates, i.e. the computational basis elements:</p>
-          <div class="disp" data-on="1-">\[\Pi_Z(0)=\frac{1}{2}(I+Z)=\ket{0}\!\bra{0}\qquad\qquad\Pi_Z(1)=\frac{1}{2}(I-Z)=\ket{1}\!\bra{1}\]</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="zbox" data-builds="1">
-      <h2>Pauli boxes</h2>
-      <div class="content">
-        <div class="stmt">
-          <p>So, we want to find a “box” that satisfies this property:</p>
-          <div class="disp loose"><img class="bk" src="assets/book/pauli-box-Z-want.svg" style="--w:237.80" alt=""></div>
-          <p data-on="1-">Thanks to the copy law, a single Z-spider will do the job:</p>
-          <div class="disp loose" data-on="1-"><img class="bk" src="assets/book/pauli-box-Z-want1.svg" style="--w:237.80" alt=""></div>
         </div>
       </div>
     </section>
@@ -389,29 +266,9 @@
       <h2>Pauli boxes</h2>
       <div class="content">
         <div class="stmt">
-          <p>By conjugating the Z-spider with \(H\) or \(X(-\frac{\pi}{2})\), we obtain Pauli boxes for \(X\) and \(Y\). That is, for \(P\in\{X,Y,Z\}\), we have:</p>
-          <div class="disp tight"><div class="crop" style="--w:130.96;--h:21.66;--x:0.00;--fw:307.22"><img src="assets/book/eq-pauli-box-conjugate2.svg" alt=""></div></div>
-          <div class="disp tight"><div class="crop" style="--w:168.38;--h:21.66;--x:138.90;--fw:307.22"><img src="assets/book/eq-pauli-box-conjugate2.svg" alt=""></div></div>
-          <p data-on="1-" style="margin-top:40px">In summary, the four basic Pauli boxes are given as:</p>
-          <div class="disp" data-on="1-"><img class="bk" src="assets/book/pauli-boxes.svg" style="--w:269.70" alt=""></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="box-exercises" data-builds="1">
-      <h2>Pauli boxes</h2>
-      <div class="content">
-        <div class="stmt">
-          <div data-stmt="ex-6-5">
-            <p><strong>Exercise 6.5.</strong> Show that:</p>
-            <div class="disp"><img class="bk" src="assets/book/single-pproj.svg" style="--w:96.68" alt=""></div>
-            <p>for \(P\in\{I,X,Y,Z\}\).</p>
-          </div>
-          <div data-on="1-" data-stmt="ex-6-6" style="margin-top:44px">
-            <p><strong>Exercise 6.6.</strong> Show that:</p>
-            <div class="disp"><img class="bk" src="assets/book/single-pauli-box.svg" style="--w:129.51" alt=""></div>
-            <p>for \(P\in\{I,X,Y,Z\}\).</p>
-          </div>
+          <p>We want to construct a new kind of generator, called a <strong>Pauli box</strong> that produces the projector \(\Pi_{\vec P}(k)\) when we plug in a computational basis effect \(\bra{k}\).</p>
+          <p data-on="1-" style="margin-top:44px">The four basic Pauli boxes are given as:</p>
+          <div class="disp loose" data-on="1-"><img class="bk" src="assets/book/pauli-boxes.svg" style="--w:269.70" alt=""></div>
         </div>
       </div>
     </section>
@@ -426,101 +283,55 @@
       </div>
     </section>
 
-    <section class="s" id="prop624" data-builds="4">
+    <section class="s" id="prop624">
       <h2>Pauli boxes</h2>
       <div class="content">
-        <div class="swap fill">
-          <div class="stmt" data-on="0" data-stmt="prop-6-2-4">
-            <p><strong>Proposition 6.2.4.</strong> Pauli projectors can be defined by plugging (normalised) Z-basis effects into Pauli boxes as follows:</p>
-            <div class="disp loose"><img class="bk" src="assets/book/pauli-proj-normalised.svg" style="--w:84.51" alt=""></div>
-          </div>
-          <div class="pv" data-on="1-">
-            <div class="cues">
-              <p class="cue" data-on="1"><em>Proof.</em> By <a class="ref" data-ref="def-6-2-3">Definition 6.2.3</a>.</p>
-              <div class="cue" data-on="2"><em>Proof.</em> Decomposing the \(X\) spider as a number of \(Z\) spiders:<span class="inl" style="margin-left:18px"><div class="fig" style="--w:170.08;--h:26.08"><img src="assets/fig/x-sum/all.svg" alt=""></div></span></div>
-              <p class="cue" data-on="3"><em>Proof.</em> By <a class="rule" data-ref="rules">\((\boldsymbol{sc})\)</a>.</p>
-              <p class="cue" data-on="4"><em>Proof.</em> By <a class="ref" data-ref="ex-6-6">Exercise 6.6</a>.</p>
-            </div>
-            <div class="stage">
-              <div class="fig" style="--w:293.95;--h:117.64"><img src="assets/fig/pbox-proof/lhs.svg" alt=""><img src="assets/fig/pbox-proof/sa.svg" alt="" data-on="1"><img src="assets/fig/pbox-proof/sb.svg" alt="" data-on="2"><img src="assets/fig/pbox-proof/sc.svg" alt="" data-on="3"><img src="assets/fig/pbox-proof/col1.svg" alt="" data-on="1-3"><img src="assets/fig/pbox-proof/col2.svg" alt="" data-on="2-3"><img src="assets/fig/pbox-proof/sp1.svg" alt="" data-on="1-2"><img src="assets/fig/pbox-proof/k1.svg" alt="" data-on="1"><img src="assets/fig/pbox-proof/g1.svg" alt="" data-on="2"><img src="assets/fig/pbox-proof/sp2.svg" alt="" data-on="2"><img src="assets/fig/pbox-proof/own.svg" alt="" data-on="3"><img src="assets/fig/pbox-proof/rd.svg" alt="" data-on="4"></div>
-            </div>
-          </div>
+        <div class="stmt" data-stmt="prop-6-2-4">
+          <p><strong>Proposition 6.2.4.</strong> Pauli projectors can be defined by plugging (normalised) Z-basis effects into Pauli boxes as follows:</p>
+          <div class="disp loose"><img class="bk" src="assets/book/pauli-proj-normalised.svg" style="--w:84.51" alt=""></div>
         </div>
-        <span class="qed" data-on="4"></span>
       </div>
-      <aside class="notes">
-        <p><strong>Proposition 6.2.4.</strong> Proof (book). This follows from decomposing the \(X\) spider as a number of \(Z\) spiders (i.e. X basis elements). Applying this, and then Exercise 6.6, the diagram equals \(\frac{1}{2}(I+(-1)^k\vec P)=\Pi_{\vec P}(k)\).</p>
-        <p>The book writes the sum between the diagrams themselves; here the sum is taken outside the interpretation brackets.</p>
-      </aside>
     </section>
 
     <section class="s" id="ex625" data-builds="1">
       <h2>Pauli boxes</h2>
       <div class="content">
-        <div class="stmt">
-          <div data-stmt="ex-6-2-5">
-            <p><strong>Example 6.2.5.</strong> For a single qubit it always disconnects:</p>
-            <div class="disp loose"><img class="bk" src="assets/book/eq-Pauli-projector-Z.svg" style="--w:200.84" alt=""></div>
-          </div>
-          <p data-on="1-" style="margin-top:36px">Note that for a Pauli string \(\vec P\), if some \(P_i=I\), then the projector does not interact with the qubit \(i\):</p>
+        <div class="stmt" data-stmt="ex-6-2-5">
+          <p><strong>Example 6.2.5.</strong> For a single qubit it always disconnects:</p>
+          <div class="disp loose"><img class="bk" src="assets/book/eq-Pauli-projector-Z.svg" style="--w:200.84" alt=""></div>
+          <p class="para2" data-on="1-">Note that for a Pauli string \(\vec P\), if some \(P_i=I\), then the projector does not interact with the qubit \(i\):</p>
           <div class="disp" data-on="1-"><img class="bk" src="assets/book/Pauli-projector-IPI.svg" style="--w:234.56" alt=""></div>
         </div>
       </div>
     </section>
 
-    <section class="s" id="def626">
-      <h2>Measure boxes</h2>
+    <section class="s" id="ex64">
+      <h2>Pauli boxes</h2>
       <div class="content">
-        <div class="stmt" data-stmt="def-6-2-6">
-          <p><strong>Definition 6.2.6.</strong> A map \(M:(\mathbb C^2)^{\otimes n}\to\mathbb C^2\otimes(\mathbb C^2)^{\otimes n}\) is called a <strong>measure box</strong> when it satisfies the following identities:</p>
-          <div class="disp loose"><div class="crop" style="--w:214.02;--h:36.40;--x:0.00;--fw:343.79"><img src="assets/book/eq-measure-box-cond.svg" alt=""></div></div>
-          <div class="disp loose"><div class="crop" style="--w:122.74;--h:36.40;--x:221.10;--fw:343.79"><img src="assets/book/eq-measure-box-cond.svg" alt=""></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="prop627">
-      <h2>Measure boxes</h2>
-      <div class="content">
-        <div class="stmt" data-stmt="prop-6-2-7">
-          <p><strong>Proposition 6.2.7.</strong> For any self-adjoint Pauli \(\vec P\), the associated Pauli box satisfies the following equations:</p>
-          <div class="disp loose"><div class="crop" style="--w:239.81;--h:86.15;--x:6.24;--fw:246.06"><img src="assets/book/eq-pauli-measure-box.svg" alt=""></div></div>
+        <div class="stmt" data-stmt="ex-6-4">
+          <p><strong>Exercise 6.4.</strong> For any Clifford unitary \(U\):</p>
+          <div class="disp loose"><div class="fig" style="--w:171.50;--h:87.87"><img src="assets/fig/conj/all.svg" alt=""></div></div>
+          <p>where \(\vec Q=U\vec PU^\dagger\).</p>
         </div>
       </div>
     </section>
 
     <!-- ===================== 6.2.1 The Fundamental Theorem ===================== -->
 
-    <section class="s" id="splitting" data-builds="1">
+    <section class="s" id="prop628" data-builds="2">
       <h2>Splitting Pauli projectors</h2>
       <div class="content">
-        <div class="stmt">
-          <p>Any self-adjoint Pauli string (except the trivial one \(I\)) chops a space into two orthogonal parts: the \(+1\) eigenspace, a.k.a. the stabiliser subspace, and the \(-1\) eigenspace, a.k.a. the “anti-stabiliser” subspace.</p>
-          <p data-on="1-" style="margin-top:34px">We can see this explicitly by <strong>splitting</strong> the projector \(\Pi_{\vec P}(0)\), i.e. finding an isometry \(V:(\mathbb C^2)^{\otimes(n-1)}\to(\mathbb C^2)^{\otimes n}\) such that:</p>
-          <div class="disp" data-on="1-"><img class="bk" src="assets/book/pauli-proj-0.svg" style="--w:134.48" alt=""></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="s" id="prop628" data-builds="3">
-      <h2>Splitting Pauli projectors</h2>
-      <div class="content">
-        <div class="swap fill">
-          <div class="stmt" data-on="0" data-stmt="prop-6-2-8">
-            <p><strong>Proposition 6.2.8.</strong> Let \(\vec P\) be a non-trivial self-inverse Pauli string. Then there exists a Clifford unitary \(U\) such that \(V=U(I\otimes\cdots\otimes I\otimes\ket{0})\) splits \(\Pi_{(-1)^k\vec P}(0)\).</p>
+        <div class="pv" data-stmt="prop-6-2-8" style="flex:1">
+          <div class="cues">
+            <div class="stmt" data-on="0"><p><strong>Proposition 6.2.8.</strong> Let \(\vec P\) be a non-trivial self-inverse Pauli string. Then there exists a Clifford unitary \(U\) such that:</p></div>
+            <p class="cue" data-on="1" data-popup-skip><em>Proof.</em> By <a class="ref" data-ref="prop-6-1-4">Proposition 6.1.4</a> and <a class="ref" data-ref="ex-6-4">Exercise 6.4</a>.</p>
+            <p class="cue" data-on="2" data-popup-skip><em>Proof.</em> By <a class="ref" data-ref="ex-6-2-5">Example 6.2.5</a>.</p>
           </div>
-          <div class="pv" data-on="1-">
-            <div class="cues">
-              <p class="cue" data-on="1"><em>Proof.</em> By <a class="ref" data-ref="prop-6-1-4">Proposition 6.1.4</a>, there exists a Clifford unitary \(U\) such that \(U^\dagger(-1)^k\vec PU=Z_n\).</p>
-              <p class="cue" data-on="2"><em>Proof.</em> By <a class="ref" data-ref="ex-6-2-5">Example 6.2.5</a>.</p>
-              <p class="cue" data-on="3"><em>Proof.</em> By <a class="ref" data-ref="ex-6-4">Exercise 6.4</a>, \(U^\dagger\,\Pi_{(-1)^k\vec P}(0)\,U=\Pi_{U^\dagger(-1)^k\vec PU}(0)=\Pi_{Z_n}(0)\).</p>
-            </div>
-            <div class="stage">
-              <div class="fig" style="--w:283.46;--h:96.94"><img src="assets/fig/split/lhs.svg" alt=""><img src="assets/fig/split/rel.svg" alt=""><img src="assets/fig/split/r-wires.svg" alt=""><img src="assets/fig/split/r-U.svg" alt="" data-on="1-2"><img src="assets/fig/split/r-eff.svg" alt="" data-on="1"><img src="assets/fig/split/r-bot.svg" alt="" data-on="2"><img src="assets/fig/split/r-zn.svg" alt="" data-on="2"><img src="assets/fig/split/r-proj.svg" alt="" data-on="3"><img src="assets/fig/split/r-pi.svg" alt="" data-on="3"></div>
-            </div>
+          <div class="stage">
+            <div class="fig" style="--w:172.91;--h:96.94"><img src="assets/fig/split/lhs.svg" alt=""><img src="assets/fig/split/rel-eq.svg" alt=""><img src="assets/fig/split/r-frame.svg" alt=""><img src="assets/fig/split/r-zn.svg" alt="" data-on="1" data-popup-skip><img src="assets/fig/split/r-split.svg" alt="" data-on="0,2"></div>
           </div>
         </div>
-        <span class="qed" data-on="3"></span>
+        <span class="qed" data-on="2"></span>
       </div>
       <aside class="notes">
         <p><strong>Proposition 6.2.8.</strong> Proof (book). By Proposition 6.1.4, there exists a Clifford unitary \(U\) such that \(U^\dagger(-1)^k\vec PU=Z_n\). Then, by Exercise 6.4, we have \(U^\dagger\Pi_{(-1)^k\vec P}(0)U=\Pi_{U^\dagger(-1)^k\vec PU}(0)=\Pi_{Z_n}(0)\). As \(V=U(I\otimes\cdots\otimes I\otimes\ket{0})\) is then a normalised state followed by a unitary, it is an isometry. We can show directly that it splits \(\Pi_{(-1)^k\vec P}(0)\).</p>
@@ -528,44 +339,18 @@
       </aside>
     </section>
 
-    <section class="s" id="prop629" data-builds="1">
-      <h2>Splitting Pauli projectors</h2>
-      <div class="content" style="justify-content:flex-start;padding-top:22px">
-        <div class="stmt sm">
-          <p>Without loss of generality, every Pauli string has a constant of \(+1\).</p>
-          <p data-stmt="prop-6-2-9" style="margin-top:26px"><strong>Proposition 6.2.9.</strong> Let \(\vec P\in\mathcal P_n\) be a non-trivial self-inverse Pauli string. Then \(\dim\Stab(\langle\vec P\rangle)=2^{n-1}\).</p>
-        </div>
-        <div class="proof-text" data-on="1-" style="margin-top:26px">
-          <p><em>Proof.</em> If we split \(\Pi_{\vec P}(0)\) as \(VV^\dagger\), then \(\Pi_{\vec P}(0)V=VV^\dagger V=V\).</p>
-          <p>Hence, for any state \(\ket{\phi}\) on \(n-1\) qubits we have \(\Pi_{\vec P}(0)(V\ket{\phi})=V\ket{\phi}\), so that \(V\ket{\phi}\) is stabilised by \(\vec P\) for any choice of \(\ket{\phi}\).</p>
-          <p>Conversely, when \(\Pi_{\vec P}(0)\ket{\psi}=\ket{\psi}\) then \(\ket{\psi}=V(V^\dagger\ket{\psi})\) so that taking \(\ket{\phi}=V^\dagger\ket{\psi}\) shows that any stabilised state is of this form.</p>
-          <p>We then see that:</p>
-          <div class="disp tight">\[\Stab(\langle\vec P\rangle)=\{\,V\ket{\phi}\ \mid\ \ket{\phi}\in\mathbb C^{2^{n-1}}\}\]</div>
-        </div>
-        <span class="qed" data-on="1-"></span>
-      </div>
-    </section>
-
     <section class="s" id="lemma6210" data-builds="3">
       <h2>Splitting Pauli projectors</h2>
       <div class="content">
-        <div class="swap fill">
-          <div class="stmt" data-on="0" data-stmt="lemma-6-2-10">
-            <p><strong>Lemma 6.2.10.</strong> Let \(\vec P,\vec Q\in\mathcal P_n\) be commuting self-inverse Pauli strings. Then there exists a Clifford unitary \(U\) and Pauli string \(\vec Q'\in\mathcal P_{n-1}\) such that:</p>
-            <div class="disp loose"><img class="bk" src="assets/book/pauli-proj-push-base.svg" style="--w:227.17" alt=""></div>
+        <div class="pv" data-stmt="lemma-6-2-10" style="flex:1">
+          <div class="cues">
+            <div class="stmt" data-on="0"><p><strong>Lemma 6.2.10.</strong> Let \(\vec P,\vec Q\in\mathcal P_n\) be commuting self-inverse Pauli strings. Then there exists a Clifford unitary \(U\) and Pauli string \(\vec Q'\in\mathcal P_{n-1}\) such that:</p></div>
+            <p class="cue" data-on="1" data-popup-skip><em>Proof.</em> By <a class="ref" data-ref="prop-6-1-4">Proposition 6.1.4</a> and <a class="ref" data-ref="ex-6-4">Exercise 6.4</a>, with \(\vec Q'=U^\dagger\vec QU\).</p>
+            <p class="cue" data-on="2" data-popup-skip><em>Proof.</em> By <a class="ref" data-ref="ex-6-2-5">Example 6.2.5</a>.</p>
+            <p class="cue" data-on="3" data-popup-skip><em>Proof.</em> \(\vec Q'\) commutes with \(Z_n\), so \(Q'_n\in\{I,Z\}\).</p>
           </div>
-          <div class="pv" data-on="1-">
-            <div class="cues">
-              <p class="cue" data-on="1"><em>Proof.</em> The \(U\) from <a class="ref" data-ref="prop-6-2-8">Proposition 6.2.8</a> is such that \(\vec P=UZ_nU^\dagger\), and hence:</p>
-              <p class="cue" data-on="2"><em>Proof.</em> By <a class="ref" data-ref="ex-6-2-5">Example 6.2.5</a>.</p>
-              <p class="cue" data-on="3"><em>Proof.</em> As \(\vec Q\) and \(\vec P\) commute, \(\vec Q'\) commutes with \(Z_n\). This can only be the case when \(Q'_n=I\) or \(Q'_n=Z\). In both cases:</p>
-            </div>
-            <div class="stage">
-              <div class="fig" style="--w:240.94;--h:73.13"><img src="assets/fig/lemma-push/lhs.svg" alt=""><img src="assets/fig/lemma-push/rel-eq.svg" alt="" data-on="1"><img src="assets/fig/lemma-push/rel-prop.svg" alt="" data-on="2-"><img src="assets/fig/lemma-push/r-frame.svg" alt=""><img src="assets/fig/lemma-push/r-qwire.svg" alt="" data-on="1-2"><img src="assets/fig/lemma-push/r-zn.svg" alt="" data-on="1"><img src="assets/fig/lemma-push/r-qtall.svg" alt="" data-on="1-2"><img src="assets/fig/lemma-push/r-eff.svg" alt="" data-on="2-"><img src="assets/fig/lemma-push/r-state1.svg" alt="" data-on="2"><img src="assets/fig/lemma-push/r-qshort.svg" alt="" data-on="3"><img src="assets/fig/lemma-push/r-state2.svg" alt="" data-on="3"></div>
-            </div>
-            <div class="under">
-              <div data-on="1">\(\Pi_{\vec Q}(0)\,\Pi_{\vec P}(0)\;=\;U\,\Pi_{\vec Q'}(0)\,\Pi_{Z_n}(0)\,U^\dagger,\qquad\text{where }\vec Q'=U^\dagger\vec QU\)</div>
-            </div>
+          <div class="stage">
+            <div class="figwrap"><div class="fig" style="--w:240.94;--h:73.13"><img src="assets/fig/lemma-push/lhs.svg" alt=""><img src="assets/fig/lemma-push/rel-eq.svg" alt="" data-on="1" data-popup-skip><img src="assets/fig/lemma-push/rel-prop.svg" alt="" data-on="0,2-"><img src="assets/fig/lemma-push/r-frame.svg" alt=""><img src="assets/fig/lemma-push/r-qwire.svg" alt="" data-on="1-2" data-popup-skip><img src="assets/fig/lemma-push/r-zn.svg" alt="" data-on="1" data-popup-skip><img src="assets/fig/lemma-push/r-qtall.svg" alt="" data-on="1-2" data-popup-skip><img src="assets/fig/lemma-push/r-eff.svg" alt="" data-on="0,2-"><img src="assets/fig/lemma-push/r-state1.svg" alt="" data-on="2" data-popup-skip><img src="assets/fig/lemma-push/r-qshort.svg" alt="" data-on="0,3"><img src="assets/fig/lemma-push/r-state2.svg" alt="" data-on="0,3"><img src="assets/fig/lemma-push/lab3.svg" alt="" data-on="3" data-popup-skip></div><a class="hot" data-ref="rules" data-on="3" data-popup-skip aria-label="rule" style="--x:85.5;--y:14.6;--w:19;--h:10.4"></a><a class="hot" data-ref="rules" data-on="3" data-popup-skip aria-label="rule" style="--x:85.5;--y:26.0;--w:19;--h:10.4"></a></div>
           </div>
         </div>
         <span class="qed" data-on="3"></span>
@@ -586,23 +371,22 @@
       </div>
     </section>
 
-    <section class="s" id="ftst-proof" data-builds="5">
+    <section class="s" id="ftst-proof" data-builds="4">
       <h2>Fundamental Theorem of Stabiliser Theory</h2>
       <div class="content">
         <div class="pv" style="flex:1">
           <div class="cues">
-            <p class="cue" data-on="0"><em>Proof.</em> We prove this by induction on \(k\). The case of \(k=1\) is just <a class="ref" data-ref="prop-6-2-8">Proposition 6.2.8</a>.</p>
-            <p class="cue" data-on="1"><em>Proof.</em> Let \(U_1\) be a Clifford unitary such that \(U_1^\dagger\vec P_1U_1=Z_n\). Here \(\vec Q_j=U_1^\dagger\vec P_jU_1\).</p>
-            <p class="cue" data-on="2"><em>Proof.</em> As in <a class="ref" data-ref="lemma-6-2-10">Lemma 6.2.10</a>: \(Z_n,\vec Q_2,\ldots,\vec Q_k\) are all still commuting and independent. As a result each of the \(\vec Q_j\) has either an \(I\) or \(Z\) in the \(n\)th position.</p>
-            <p class="cue" data-on="3"><em>Proof.</em> No product of \(\vec Q_2,\ldots,\vec Q_k\) can result in \(Z_n\). Hence, now ignoring the \(n\)th qubit, the \(\vec Q_j\) are independent and commuting, so that we can use the induction hypothesis.</p>
-            <p class="cue" data-on="4-"><em>Proof.</em> We then simply combine the resulting unitary \(U'\) with \(U_1\), and we are done.</p>
+            <p class="cue" data-on="0"><em>Proof.</em> By induction on \(k\). The case \(k=1\) is <a class="ref" data-ref="prop-6-2-8">Proposition 6.2.8</a>.</p>
+            <p class="cue" data-on="1"><em>Proof.</em> As in <a class="ref" data-ref="lemma-6-2-10">Lemma 6.2.10</a>, with \(\vec Q_j=U_1^\dagger\vec P_jU_1\).</p>
+            <p class="cue" data-on="2"><em>Proof.</em> Ignoring the \(n\)th qubit, the \(\vec Q_j\) are independent and commuting, so we can use the induction hypothesis.</p>
+            <p class="cue" data-on="3-"><em>Proof.</em> Combine \(U'\) with \(U_1\).</p>
           </div>
           <div class="stage">
-            <div class="fig" style="--w:296.22;--h:99.21"><img src="assets/fig/ftst/lhs.svg" alt=""><img src="assets/fig/ftst/rel-eq.svg" alt="" data-on="1"><img src="assets/fig/ftst/rel-prop.svg" alt="" data-on="2-"><img src="assets/fig/ftst/r-AB.svg" alt="" data-on="1-"><img src="assets/fig/ftst/r-ABx.svg" alt="" data-on="1-3"><img src="assets/fig/ftst/r-CD.svg" alt="" data-on="1-2"><img src="assets/fig/ftst/r-CD3.svg" alt="" data-on="3"><img src="assets/fig/ftst/r-E1.svg" alt="" data-on="1"><img src="assets/fig/ftst/r-E2.svg" alt="" data-on="2-3"><img src="assets/fig/ftst/r-u1.svg" alt="" data-on="1-3"><img src="assets/fig/ftst/r-zn.svg" alt="" data-on="1"><img src="assets/fig/ftst/r-qtall.svg" alt="" data-on="1"><img src="assets/fig/ftst/r-qshort.svg" alt="" data-on="2"><img src="assets/fig/ftst/r-ih.svg" alt="" data-on="3"><img src="assets/fig/ftst/r-final.svg" alt="" data-on="4-"></div>
+            <div class="fig" style="--w:296.22;--h:99.21"><img src="assets/fig/ftst/lhs.svg" alt=""><img src="assets/fig/ftst/rel-prop.svg" alt="" data-on="1-"><img src="assets/fig/ftst/r-AB.svg" alt="" data-on="1-"><img src="assets/fig/ftst/r-ABx.svg" alt="" data-on="1-2"><img src="assets/fig/ftst/r-CD.svg" alt="" data-on="1"><img src="assets/fig/ftst/r-CD3.svg" alt="" data-on="2"><img src="assets/fig/ftst/r-E2.svg" alt="" data-on="1-2"><img src="assets/fig/ftst/r-u1.svg" alt="" data-on="1-2"><img src="assets/fig/ftst/r-qshort.svg" alt="" data-on="1"><img src="assets/fig/ftst/r-ih.svg" alt="" data-on="2"><img src="assets/fig/ftst/r-final.svg" alt="" data-on="3-"></div>
           </div>
-          <div class="under"><div class="therefore" data-on="5">\(\therefore\quad\dim\Stab(\mathcal S)=2^{n-k}\)</div></div>
+          <div class="under"><div class="therefore" data-on="4">\(\therefore\quad\dim\Stab(\mathcal S)=2^{n-k}\)</div></div>
         </div>
-        <span class="qed" data-on="5"></span>
+        <span class="qed" data-on="4"></span>
       </div>
       <aside class="notes">
         <p><strong>Theorem 6.2.11.</strong> Proof (book). We prove this by induction on \(k\). The case of \(k=1\) is just Proposition 6.2.8. So suppose we know the statement holds when we have \(k-1\) independent generators. Then let \(U_1\) be a Clifford unitary such that \(U_1^\dagger\vec P_1U_1=Z_n\). We can then use an argument similar to that of Lemma 6.2.10.</p>
@@ -615,7 +399,6 @@
 
 <!-- statements that open when a reference is clicked -->
 <template id="ref-prop-5-3-14"><p><strong>Proposition 5.3.14.</strong> Any unitary Clifford ZX-diagram is equal to a Clifford circuit.</p></template>
-<template id="ref-ex-5-14"><p><strong>Exercise 5.14.</strong> Show that any Clifford ZX-diagram of an isometry \(V\) can be transformed into a Clifford circuit with some ancilla qubits in state \(\ket{0}\). That is, there exists some Clifford circuit \(U\) such that \(V=U(I\otimes\ket{0\ldots0})\), or graphically:</p><div class="disp"><img class="bk" src="assets/book/U-with-ancillae.svg" style="--w:103.16" alt=""></div></template>
 <template id="ref-rules"><figure class="rules" style="margin:0 auto"><div class="rules-frame"><img src="assets/book/zx-rules-Clifford.svg" style="height:380px;width:auto" alt=""></div><figcaption>Rules of the Clifford ZX calculus, \(\mathcal R\)</figcaption></figure></template>
 
 <script src="vendor/reveal/dist/reveal.js"></script>
