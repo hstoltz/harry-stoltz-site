@@ -1,0 +1,219 @@
+/* Reading course, Chapter 6.  Layout on top of theme.css (Aleks Kissinger's zx.css).
+   The slide frame, title, counter and progress bar use the same metrics as the
+   earlier reading-course decks. */
+
+/* ---------- slide frame ---------- */
+.reveal .slides section.s {
+  display: flex !important;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 700px;
+  padding: 28px 24px 22px;
+  text-align: left;
+}
+.reveal .slides section.s:not(.present) { pointer-events: none; }
+.reveal.overview .slides section.s { pointer-events: auto; }
+.reveal h2 {
+  flex: 0 0 auto;
+  margin: 0 0 20px;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.18;
+  text-align: left;
+}
+.reveal .content {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: 28px;
+}
+.reveal .content p, .reveal .katex-display, .reveal .content figure { margin: 0; }
+.reveal .katex { font-size: 1.08em; }
+.reveal .content img { display: block; max-width: none; max-height: none; margin: 0; border: 0; box-shadow: none; background: transparent; }
+.reveal .slide-number { background: transparent; color: #0f886e; font: 14px "Open Sans", sans-serif; right: 12px; bottom: 8px; }
+.reveal .progress { height: 3px; color: #0f886e; pointer-events: none; }
+
+/* ---------- title ---------- */
+.reveal .title-slide .content { text-align: center; }
+.reveal .title-slide h1 { margin: 0 0 38px; font-size: 51px; font-weight: 600; line-height: 1.27; }
+.reveal .title-slide .author { font-size: 31px; font-style: italic; }
+
+/* ---------- builds ----------
+   An element with data-on is shown only on the listed builds.  Outgoing pieces
+   fade first, incoming pieces follow, and everything else stays where it is. */
+.reveal .build-step { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.reveal [data-on] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease-out, visibility 0s linear 200ms;
+}
+.reveal [data-on].on {
+  opacity: 1;
+  visibility: inherit;
+  pointer-events: auto;
+  transition: opacity 280ms ease-in 110ms, visibility 0s;
+}
+.reveal [data-pos] { transition: transform 620ms cubic-bezier(.45,.05,.3,1), opacity 200ms ease-out, visibility 0s linear 200ms; }
+.reveal [data-pos].on { transition: transform 620ms cubic-bezier(.45,.05,.3,1), opacity 280ms ease-in 110ms, visibility 0s; }
+.reveal .no-anim [data-on], .reveal .no-anim [data-pos] { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .reveal [data-on], .reveal [data-pos] { transition: none !important; } }
+
+/* pieces that replace one another share one grid cell */
+.reveal .swap { display: grid; width: 100%; }
+.reveal .swap > * { grid-area: 1 / 1; min-width: 0; }
+.reveal .swap.mid { align-items: center; justify-items: center; }
+.reveal .swap.top { align-items: start; }
+
+/* ---------- text ---------- */
+.reveal .stmt { width: 100%; box-sizing: border-box; padding: 0 8px; font-size: 28px; line-height: 1.42; text-align: left; }
+.reveal .stmt p { line-height: inherit; }
+.reveal .stmt p + p { margin-top: 16px; }
+.reveal .stmt.sm { font-size: 25px; line-height: 1.4; }
+.reveal .stmt.xs { font-size: 23px; line-height: 1.38; }
+.reveal .stmt ol, .reveal .stmt ul { display: block; margin: 10px 0 0; padding-left: 1.55em; }
+.reveal .stmt li { margin: 7px 0 0; padding-left: .14em; }
+.reveal .stmt ol.alpha { list-style: none; counter-reset: alpha; padding-left: 2em; }
+.reveal .stmt ol.alpha > li { counter-increment: alpha; position: relative; }
+.reveal .stmt ol.alpha > li::before { content: counter(alpha, lower-alpha) ")"; position: absolute; left: -1.7em; }
+.reveal .disp { width: 100%; margin: 22px 0; display: flex; justify-content: center; align-items: center; text-align: center; }
+.reveal .disp.tight { margin: 12px 0; }
+.reveal .disp.loose { margin: 34px 0; }
+.reveal .gap { height: 30px; flex: 0 0 auto; }
+.reveal .lead { width: 100%; box-sizing: border-box; padding: 0 8px; font-size: 26px; line-height: 1.42; }
+.reveal .recall-cue { width: 100%; box-sizing: border-box; padding: 0 8px; margin-bottom: 8px; font-size: 27px; font-weight: 400; }
+.reveal .note { font-size: 24px; text-align: center; }
+.reveal .small { font-size: 21px; }
+.reveal .hl { background: #d7f1e6; color: #123f33; box-shadow: 3px 0 #d7f1e6, -3px 0 #d7f1e6; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* ---------- figures ----------
+   One scale for every diagram in the deck: 3 CSS px per TeX point. */
+.reveal { --zx: 3px; }
+.reveal .fig { position: relative; flex: 0 0 auto; width: calc(var(--w) * var(--zx)); height: calc(var(--h) * var(--zx)); }
+.reveal .fig > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.reveal img.bk { width: calc(var(--w) * var(--zx)); height: auto; }
+/* a window onto part of a book figure: --w, --h are the window, --x the offset, --fw the full figure width (all in pt) */
+.reveal .crop { position: relative; overflow: hidden; flex: 0 0 auto; width: calc(var(--w) * var(--zx)); height: calc(var(--h) * var(--zx)); }
+.reveal .crop > img { position: absolute; top: 0; left: calc(var(--x) * var(--zx) * -1); width: calc(var(--fw) * var(--zx)); height: auto; }
+.reveal .row { display: flex; align-items: center; justify-content: center; gap: 30px; }
+.reveal .inl { display: inline-block; vertical-align: middle; margin: 0 .12em; }
+
+/* ---------- proofs ---------- */
+.reveal .content.proof { justify-content: flex-start; }
+.reveal .cue { width: 100%; box-sizing: border-box; padding: 0 8px; font-size: 26px; line-height: 1.42; text-align: left; }
+.reveal .cue em:first-child { margin-right: .38em; }
+.reveal .stage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.reveal .rule-line { width: calc(100% - 100px); height: 0; border-top: 1px solid #c9c9c9; margin: 18px auto; flex: 0 0 auto; }
+.reveal .eg { font-size: 21px; text-align: center; margin-top: 12px; }
+.reveal .qed { position: absolute; right: 12px; bottom: 14px; display: block; box-sizing: border-box; width: 18px; height: 18px; background: #000; }
+.reveal .qed.inline { position: static; margin-left: auto; margin-top: 6px; }
+.reveal .proof-text { width: 100%; box-sizing: border-box; padding: 0 8px; font-size: 24px; line-height: 1.4; text-align: left; }
+.reveal .proof-text p { line-height: inherit; }
+.reveal .proof-text p + p { margin-top: 9px; }
+.reveal .proof-text.sm { font-size: 22.4px; line-height: 1.33; }
+.reveal .therefore { font-size: 31px; text-align: center; }
+
+/* ---------- links ---------- */
+.reveal a.ref { text-decoration: underline; text-underline-offset: .13em; text-decoration-thickness: 1px; cursor: pointer; }
+.reveal a.rule { color: #0000b3; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.reveal a.rule:hover { color: #0000b3; text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.reveal a.ref:focus-visible, .reveal a.rule:focus-visible { outline: 2px solid #0f886e; outline-offset: 4px; }
+
+/* ---------- statement pop-up ---------- */
+.reveal .popup {
+  box-sizing: border-box;
+  width: min(1040px, calc(100vw - 80px));
+  max-width: none;
+  max-height: calc(100vh - 80px);
+  margin: auto;
+  padding: 44px 52px;
+  overflow: auto;
+  color: #222;
+  background: #fff;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  font-family: var(--r-main-font);
+  font-size: 28px;
+  line-height: 1.42;
+  text-align: left;
+}
+.reveal .popup::backdrop { background: rgba(0,0,0,.4); }
+.reveal .popup p { margin: 0; }
+.reveal .popup p + p { margin-top: 16px; }
+.reveal .popup .disp { margin: 26px 0 8px; }
+.reveal .popup ol, .reveal .popup ul { display: block; margin: 10px 0 0; padding-left: 1.55em; }
+.reveal .popup li { margin: 7px 0 0; }
+.reveal .popup ol.alpha { list-style: none; counter-reset: alpha; padding-left: 2em; }
+.reveal .popup ol.alpha > li { counter-increment: alpha; position: relative; }
+.reveal .popup ol.alpha > li::before { content: counter(alpha, lower-alpha) ")"; position: absolute; left: -1.7em; }
+.reveal .popup [data-on] { opacity: 1; visibility: visible; }
+.reveal .popup-close {
+  position: absolute; top: 8px; right: 12px; padding: 2px 8px; border: 0; background: transparent;
+  color: #555; font: 30px/1.2 var(--r-main-font); cursor: pointer;
+}
+.reveal .popup-close:hover { color: #0f886e; }
+@media print { .reveal .popup { display: none !important; } }
+
+/* ---------- Schedule ---------- */
+.reveal .recap .content { align-items: stretch; }
+.reveal .recap .week { line-height: 1.4; font-size: 29px; margin: 0 0 22px; }
+.reveal .recap ul.topics { display: block; margin: 0; box-sizing: border-box; width: 52%; font-size: 26px; line-height: 1.4; padding-left: 1.18em; }
+.reveal .recap .topics li { line-height: 1.32; margin: 0 0 14px; padding-left: 3px; }
+.reveal .recap .topics li:last-child { margin-bottom: 0; }
+.reveal .recap .topics li.cur > span { background: #d7f1e6; color: #123f33; box-shadow: 3px 0 #d7f1e6, -3px 0 #d7f1e6; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reveal .recap .topics li.cur::marker { color: #08735b; }
+.reveal .recap .panel { position: absolute; top: 50%; right: 0; width: 47.7%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+
+/* ---------- Goal, Setup, Plan ---------- */
+.reveal .goal { width: 88%; }
+.reveal .goal .property { font-size: 30px; }
+.reveal .goal .claim { font-size: 33px; margin-top: 26px; }
+.reveal .goal .where { font-size: 30px; margin-top: 44px; }
+.reveal #setup h2 { margin-bottom: 10px; }
+.reveal .rules { width: fit-content; max-width: 100%; text-align: center; }
+.reveal .rules-frame { border: 1px solid #222; padding: 11px 17px; }
+.reveal .rules figcaption { margin-top: 13px; font-size: 25px; line-height: 1.3; }
+.reveal ol.plan { display: block; box-sizing: border-box; width: 88%; padding-left: 1.5em; margin: 0; font-size: 32px; line-height: 1.35; }
+.reveal ol.plan > li::marker { content: counter(list-item) ")  "; }
+.reveal ol.plan > li + li { margin-top: 44px; }
+.reveal ol.plan .part { font-weight: 600; }
+.reveal ol.plan ul { display: block; list-style: disc; margin: 11px 0 0; padding-left: 1.29em; font-size: 27px; }
+.reveal ol.plan ul > li + li { margin-top: 6px; }
+
+/* ---------- small pieces ---------- */
+.reveal .eqrow { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.reveal .cols { display: grid; grid-template-columns: 1fr 1fr; align-items: center; width: 100%; }
+.reveal .cases { display: grid; grid-template-columns: max-content max-content; align-items: center; column-gap: 26px; row-gap: 22px; }
+.reveal .cases > .k { justify-self: end; font-size: 26px; }
+
+/* ---------- statement view / proof view ---------- */
+.reveal .katex-html { white-space: nowrap; }
+.reveal .swap.fill { flex: 1; min-height: 0; height: 100%; }
+.reveal .swap.fill > .stmt { align-self: center; }
+.reveal .pv { align-self: stretch; display: flex; flex-direction: column; min-height: 0; padding-top: 14px; }
+.reveal .pv .cues { display: grid; width: 100%; min-height: 74px; align-items: start; }
+.reveal .pv .cues > * { grid-area: 1 / 1; }
+.reveal .pv .stage { flex: 1; }
+.reveal .pv { position: relative; }
+.reveal .pv .under { position: absolute; left: 0; right: 0; bottom: 34px; min-height: 44px; display: grid; place-items: center; font-size: 25px; text-align: center; }
+.reveal .pv .under > * { grid-area: 1 / 1; }
+.reveal .gates { display: grid; grid-template-columns: max-content 1fr; align-items: center; column-gap: 18px; row-gap: 34px; width: 100%; box-sizing: border-box; padding: 0 8px; margin-top: 30px; }
+.reveal .gates > .g { font-size: 26px; }
+.reveal .gates > .f { justify-self: center; }
+.reveal img.bloch { width: 300px; height: auto; }
+.reveal .goal .where { font-size: 25px; margin-top: 44px; text-align: center; white-space: nowrap; }
+
+/* clickable spots over rule labels that are drawn inside a figure (positions in pt) */
+.reveal .figwrap { position: relative; flex: 0 0 auto; }
+.reveal a.hot { position: absolute; left: calc(var(--x) * var(--zx)); top: calc(var(--y) * var(--zx)); width: calc(var(--w) * var(--zx)); height: calc(var(--h) * var(--zx)); cursor: pointer; border-radius: 4px; }
+.reveal a.hot:hover { background: rgba(0, 0, 179, .07); }
+
+/* keep a short parenthetical on one line */
+.reveal .nw { white-space: nowrap; }
