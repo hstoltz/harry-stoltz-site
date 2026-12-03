@@ -232,6 +232,8 @@
 .reveal .goal.wide .property { align-self: flex-start; padding-left: 6%; }
 .reveal .goal .goalfig { margin-top: 34px; }
 .reveal .goal .where.second { margin-top: 10px; }
+/* Goal: the theorem's hypotheses, in the book's words, above its diagram */
+.reveal .goal.wide .goalstmt { align-self: stretch; box-sizing: border-box; padding: 0 2% 0 6%; margin-top: 18px; font-size: 26px; line-height: 1.42; text-align: left; }
 /* the book number a conclusion corresponds to */
 .reveal .therefore .tag { font-family: var(--r-main-font); font-size: 22px; margin-left: 26px; }
 /* Setup: generators and their interpretation, as on 23 November */
