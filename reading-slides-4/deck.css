@@ -221,3 +221,35 @@
 
 /* keep a short parenthetical on one line */
 .reveal .nw { white-space: nowrap; }
+
+/* ---------- pieces added in the 2 December pass ---------- */
+/* the parenthetical under a definition, centred, arriving on its own key press */
+.reveal .stmt .aside-eq { text-align: center; margin-top: 16px; }
+/* a thin rule between a definition and the discussion under it */
+.reveal hr.divider { display: block; width: calc(100% - 56px); height: 0; margin: 26px 28px; border: 0; border-top: 1px solid #b9bfbc; }
+/* Goal: the theorem as one diagram */
+.reveal .goal.wide { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.reveal .goal.wide .property { align-self: flex-start; padding-left: 6%; }
+.reveal .goal .goalfig { margin-top: 34px; }
+.reveal .goal .where.second { margin-top: 10px; }
+/* the book number a conclusion corresponds to */
+.reveal .therefore .tag { font-family: var(--r-main-font); font-size: 22px; margin-left: 26px; }
+/* Setup: generators and their interpretation, as on 23 November */
+.reveal #setup-interpretation h2 { margin-bottom: 8px; }
+.reveal #setup-interpretation .content { gap: 27px; }
+.reveal .generator-chart { width: 846px; max-width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-size: 27px; line-height: 1.15; }
+.reveal .generator-chart .diagram-column { width: 33%; }
+.reveal .generator-chart th, .reveal .generator-chart td { padding: 0 10px; border: 0; text-align: center; vertical-align: middle; box-sizing: border-box; }
+.reveal .generator-chart tr > :first-child { border-right: 1.4px solid #222; }
+.reveal .generator-chart th { height: 46px; font-size: 27px; font-weight: 400; }
+.reveal .generator-chart thead th, .reveal .generator-chart .hadamard td { border-bottom: 1.4px solid #222; }
+.reveal .generator-chart .spider { height: 75px; }
+.reveal .generator-chart .hadamard { height: 52px; }
+.reveal .generator-chart .identity, .reveal .generator-chart .cup, .reveal .generator-chart .cap { height: 48px; }
+.reveal .generator-chart .crossing { height: 62px; }
+.reveal .generator-chart img { margin: 0 auto; height: auto; max-height: none; }
+.reveal .generator-chart .spider img { width: 174px; }
+.reveal .generator-chart .hadamard img, .reveal .generator-chart .identity img { width: 60px; }
+.reveal .generator-chart .cup img, .reveal .generator-chart .cap img { height: 36px; }
+.reveal .generator-chart .crossing img { width: 71px; }
+.reveal .bases { font-size: 24px; line-height: 1.1; }
